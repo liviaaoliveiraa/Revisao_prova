@@ -1,0 +1,58 @@
+NÃO BAIXA O DOTENV,mas se não instala com o prisma pode instala ta
+
+instala um de cada vez
+
+Instalaçoes: 
+
+-npm i ...
+
+-nodemon
+-express
+-prisma
+-@prisma/client
+-roda npx prisma init --datasource-provider postgresql
+-npx prisma migrate dev --name init
+-npx prisma generate
+
+estrutura de pasta
+
+primeiro faz o server
+
+
+na hora voce usa esse tá no .env DATABASE_URL="postgresql://postgres:suasenha@localhost:5432/hogwarts_db"
+
+coloca PORT=3000
+
+se der o erro maldito bota:
+set DATABASE_URL=postgresql://postgres:amods@localhost:7777/comidasdb && npx prisma generate
+
+voce vai bota no .env:
+DATABASE_URL="postgresql://postgres:amods@localhost:7777/comidasdb"
+//aqui no final é o nome da data base que você quer tá burra 
+
+PORT=3000
+
+pra rodar é npm run studio
+
+no package.json no script bota 
+ "seed": "node prisma/seed.js"
+
+ e fora vc coloca
+ "prisma": {
+    "seed": "node prisma/seed.cjs"
+     }
+
+e voce da o nomde do arquivo.cjs
+
+quando acaba de configura o seed roda 
+
+npx prisma db seed
+
+e para abrir o prisma studio é 
+
+npx prisma studio
+
+antes do seed roda
+
+npx prisma migrate dev --name init
+npx prisma generate
